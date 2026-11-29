@@ -13,6 +13,8 @@ A responsive student web application for exploring countries by region and count
 
 **Figma design:** https://www.figma.com/design/LC2L67ulXnC8pZwgy50NY0/Untitled?node-id=45-1020
 
+**Exported design reference:** [Original design](design/original-design.html)
+
 **Group GitHub repository:** https://github.com/Mirastayshert/Study-Abroad-Navigator
 
 ## Start the project
