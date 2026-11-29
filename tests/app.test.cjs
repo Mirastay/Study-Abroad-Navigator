@@ -2,7 +2,7 @@
 Student Names: Kani Mariyam; Kaimalova Yasmin; Tolbasy Miras
 Student IDs: 240116006; 240116073; 240116014
 Course: PED 379 — Web Programming
-Section: [Section number]
+Section: 05-P PED 379
 Assignment: Midterm 2 Project
 */
 'use strict';
