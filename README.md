@@ -9,7 +9,7 @@ Assignment: Midterm 2 Project
 
 A responsive student web application for exploring countries by region and country language. It translates the supplied Figma/HTML design into semantic HTML5, external CSS3 and vanilla JavaScript.
 
-**Live application:** https://study-abroad-mariyam-midterm.goodlymulberry32.chatgpt.site
+**Live application:** https://mirastayshert.github.io/Study-Abroad-Navigator/
 
 **Figma design:** https://www.figma.com/design/LC2L67ulXnC8pZwgy50NY0/Untitled?node-id=45-1020
 
