@@ -13,7 +13,7 @@ A responsive student web application for exploring countries by region and count
 
 **Figma design:** https://www.figma.com/design/LC2L67ulXnC8pZwgy50NY0/Untitled?node-id=45-1020
 
-**Group GitHub repository:** https://github.com/Mirastayshert/Study-Abroad-Navigator.git
+**Group GitHub repository:** https://github.com/Mirastayshert/Study-Abroad-Navigator
 
 ## Start the project
 
@@ -88,10 +88,10 @@ For the group project, use the root index.html/styles.css/app.js/assets files. d
 | Member | Student ID | Role |
 | --- | --- | --- |
 | Kani Mariyam | 240116006 | Confirmed: design translation, HTML, external CSS, responsive layouts |
-| Kaimalova Yasmin | 240116073 | To be confirmed by the group |
-| Tolbasy Miras | 240116014 | To be confirmed by the group |
+| Kaimalova Yasmin | 240116073 | JavaScript, Search and Filter |
+| Tolbasy Miras | 240116014 | API Integration, Error Handling, Testing, GitHub |
 
-Section: **[Section number]**. Replace this marker in the file headers before submission.
+Section: **05-P PED 379**. Replace this marker in the file headers before submission.
 
 The working JavaScript is supplied for integration and review. It has not been attributed to an unconfirmed teammate. All members must review the full codebase and make their own meaningful changes and commits.
 
