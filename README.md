@@ -1,123 +1,758 @@
+
 <!--
 Student Names: Kani Mariyam; Kaimalova Yasmin; Tolbasy Miras
 Student IDs: 240116006; 240116073; 240116014
-Course: PED 379 — Web Programming
+Course: PED 379 - Web Programming
 Section: 05-P PED 379
 Assignment: Midterm 2 Project
 -->
+
 # Study Abroad Navigator
 
-A responsive student web application for exploring countries by region and country language. It translates the supplied Figma/HTML design into semantic HTML5, external CSS3 and vanilla JavaScript.
+An educational and responsive web application that helps students explore countries for studying abroad by region and country language using live data from a public REST API.
 
-**Live application:** https://mirastayshert.github.io/Study-Abroad-Navigator/
+## Project Information
 
-**Figma design:** https://www.figma.com/design/LC2L67ulXnC8pZwgy50NY0/Untitled?node-id=45-1020
+| Item | Information |
+| --- | --- |
+| University | SDU University |
+| Course | PED 379 — Web Programming |
+| Section | 05-P PED 379 |
+| Assignment | Midterm 2 Project |
+| Project Name | Study Abroad Navigator |
+| Group Size | 3 students |
 
-**Exported design reference:** [Original design](design/original-design.html)
+## Project Links
 
-**Group GitHub repository:** https://github.com/Mirastayshert/Study-Abroad-Navigator
+| Resource | Link |
+| --- | --- |
+| Public GitHub Repository | [GitHub Repository](https://github.com/Mirastayshert/Study-Abroad-Navigator) |
+| Live Application | [Open Website](https://mirastayshert.github.io/Study-Abroad-Navigator/) |
+| Figma Design | [View Figma Design](https://www.figma.com/design/LC2L67ulXnC8pZwgy50NY0/Untitled?node-id=45-1020) |
+| Exported Design Reference | [Original Design](design/original-design.html) |
+| Commit History | [View Commits](https://github.com/Mirastayshert/Study-Abroad-Navigator/commits/main/) |
+| Contributors | [View Contributors](https://github.com/Mirastayshert/Study-Abroad-Navigator/graphs/contributors) |
 
-## Start the project
+## Table of Contents
 
-No npm install, API key, build step or .env file is needed.
+1. Project Concept
+2. Target Users
+3. Main Features
+4. Technology Stack
+5. Project Structure
+6. Installation and Setup
+7. API Integration
+8. Client-Side Form Validation
+9. Testing
+10. Security and Privacy
+11. Accessibility and Responsive Design
+12. Group Members and Individual Roles
+13. AI Usage Disclosure
+14. Requirements Checklist
+15. Known Limitations
+16. GitHub Workflow
+17. Deployment
+18. Presentation
+19. Final Submission
 
-1. Extract the whole ZIP into a folder. Keep assets/ beside index.html.
-2. Open that folder in VS Code.
-3. Open index.html with the Live Server extension. Alternatively, from the project folder run `python -m http.server 8000`, then open http://localhost:8000.
+## 1. Project Concept
 
-Double-clicking index.html is enough to review the design. A local HTTP server is recommended for testing the live API consistently. Internet is needed only for live country requests; fonts, illustrations, CSS and JavaScript are local.
+Choosing a country to study in is an important decision, and many students do not know where to start.
 
-If Python is installed as `py` on Windows, use `py -m http.server 8000`.
+Study Abroad Navigator provides a simple and interactive starting point for exploring countries based on student preferences.
 
-## Features
+The user completes a short profile containing:
 
-- Semantic header, nav, main, section, article and footer elements.
-- Original blue/olive/navy identity, looping ribbon, local country illustrations and self-hosted fonts.
-- Responsive Grid/Flexbox layouts, mobile menu, single-column mobile cards and readable form controls.
-- Five labeled fields with custom required/format/range validation, field errors and a linked error summary.
-- Unicode names, email format validation, allowed dropdown values and integer budgets from USD 100 to 20,000.
-- `event.preventDefault()`, event listeners and safe DOM creation.
-- Live API requests using fetch, async/await, response.json(), try/catch and a 12-second timeout.
-- Visible loading skeletons, accepted-profile message, success results, empty results and recoverable errors.
-- Country details in a native accessible dialog, A–Z/Z–A sorting and eight additional results per “Show more” click.
-- Keyboard focus styles, skip link, reduced-motion support and native FAQ disclosures.
-- No profile persistence or signup. Personal inputs are neither sent to the API nor placed in the URL.
+- Full name
+- Email address
+- Preferred country language
+- Region
+- Monthly planning budget
 
-The form is disabled until its JavaScript handlers have initialized, so a script-loading failure does not accidentally submit personal details through a native GET request.
+The application retrieves live country information from a public REST API and displays countries matching the selected region and language.
 
-## API information
+The application provides information such as:
 
-Provider: **countries.dev**, a public country-data REST API with browser CORS support and no API key, as described in its [official quick start](https://countries.dev/docs).
+- Country name
+- Capital city
+- Region
+- Languages
+- Currencies
+- Population
 
-Example request:
+The application is designed as an educational research tool rather than an official university admissions or cost comparison service.
+
+## 2. Target Users
+
+- Students planning to study abroad.
+- Students exploring international education opportunities.
+- Students interested in particular countries or languages.
+- Users looking for basic country information without registration.
+
+## 3. Main Features
+
+### Interactive Student Profile
+
+Users can enter their personal preferences through a responsive profile form.
+
+### Client-Side Validation
+
+JavaScript validates all required fields before processing the form.
+
+The application displays:
+
+- Individual field errors.
+- An accessible error summary.
+- A success message after valid submission.
+
+### Live REST API Integration
+
+Country information is retrieved dynamically using:
+
+- `fetch()`
+- `async/await`
+- JSON parsing
+- `try/catch`
+- `AbortController`
+
+### Dynamic Country Results
+
+Country cards are generated dynamically using DOM manipulation and HTML templates.
+
+The application supports:
+
+- Region selection.
+- Language filtering.
+- Alphabetical sorting from A–Z.
+- Reverse alphabetical sorting from Z–A.
+- Loading additional country results.
+
+### Country Details
+
+Users can view additional country information through an interactive country detail dialog.
+
+The dialog also provides a Google Maps link.
+
+### Application States
+
+The application supports four visible states:
+
+1. Loading
+2. Success
+3. Empty results
+4. Error
+
+Failed API requests provide a retry option.
+
+### Example Destinations
+
+The interface includes example destination cards:
+
+- Germany
+- Poland
+- Türkiye
+- Czechia
+
+Example cards are separate from live API results.
+
+### Responsive Design
+
+The interface adapts to desktop, tablet and mobile screen sizes.
+
+## 4. Technology Stack
+
+| Technology | Purpose |
+| --- | --- |
+| HTML5 | Semantic page structure |
+| CSS3 | Styling and visual design |
+| Flexbox | Flexible component layouts |
+| CSS Grid | Responsive grid layouts |
+| JavaScript ES6+ | Application functionality |
+| REST API | Live country information |
+| JSON | API response format |
+| Figma | Original visual design reference |
+| Node.js | Automated testing |
+| Git | Version control |
+| GitHub | Repository and team collaboration |
+| GitHub Pages | Live website deployment |
+
+No external JavaScript or CSS frameworks are required.
+
+## 5. Project Structure
 
 ```text
-https://countries.dev/region/Europe?fields=name,alpha2Code,capital,region,languages,currencies,population
+Study-Abroad-Navigator/
+├── index.html
+├── styles.css
+├── app.js
+├── README.md
+├── AGENTS.md
+├── .gitignore
+├── assets/
+│   ├── images/
+│   └── fonts/
+├── design/
+│   └── original-design.html
+├── dist/
+├── scripts/
+│   └── prepare-preview.py
+└── tests/
+    └── app.test.cjs
 ```
 
-Only the region is sent. Language filtering and sorting happen in JavaScript. Name, email and budget stay in memory on the page. A reload clears them. The browser still makes an ordinary network connection to the provider.
+### File Descriptions
 
-See the provider's [region endpoint](https://countries.dev/docs/api/region) and [response format](https://countries.dev/docs/response-format).
-
-The original design named REST Countries. The former restcountries.com/v3.1 endpoints have been deprecated, according to the provider's [version documentation](https://restcountries.com/docs/countries/api-versions). This implementation uses countries.dev rather than exposing a secret key in frontend code. Confirm that this API is permitted by the instructor; the supplied requirements leave API restrictions to instructor confirmation.
-
-The four cards visible before searching are explicitly labeled examples. After a successful search, cards are built from the actual API response. Failed requests never silently return sample data.
-
-Country language is **not** course language. Budget is a personal planning target and its 12-month total, **not** a cost-of-living or tuition filter. University admissions, course language, tuition and visa rules require separate official research.
-
-## Files
-
-| File | Purpose |
+| File or Folder | Description |
 | --- | --- |
-| index.html | Complete semantic structure, labeled form, example cards, results containers, dialog and card template |
-| styles.css | All authored styling, local font declarations, tokens, Grid/Flexbox and responsive rules |
-| app.js | Custom validation, API request, normalization, filtering, sorting, rendering, menu and dialog behavior |
-| assets/images/ | Local SVG country illustrations and favicon |
-| assets/fonts/ | Fonts extracted unchanged from the provided reference, with their license |
-| design/original-design.html | Unmodified supplied visual reference |
-| docs/MARIYAM_GUIDE_RU.md | Your assigned files, integration contract, CSS explanation and oral-defense practice |
-| docs/CONTRIBUTIONS.md | Assigned responsibilities and a truthful contribution-record template |
-| docs/REQUIREMENTS_CHECKLIST.md | Requirement mapping and remaining submission steps |
-| docs/QA.md | Tests performed and observed results |
-| AGENTS.md | Instructions used for AI-assisted work |
-| tests/app.test.cjs | Tests of validation, API normalization, filtering and sorting |
-| scripts/prepare-preview.py | Optional source-to-dist copy for static hosting |
+| index.html | Main HTML structure |
+| styles.css | External CSS stylesheet |
+| app.js | Validation, API integration and JavaScript logic |
+| README.md | Project documentation |
+| AGENTS.md | Instructions for AI assistants |
+| assets/ | Local illustrations, images and fonts |
+| design/ | Original exported design |
+| dist/ | Hosted application copy |
+| scripts/ | Application preparation scripts |
+| tests/ | Automated JavaScript tests |
+| .gitignore | Files excluded from version control |
 
-For the group project, use the root index.html/styles.css/app.js/assets files. dist/ is an identical hosted copy, not a separate implementation.
+The root application files are the primary implementation. Keep the hosted copy synchronized when necessary.
 
-## Group and individual roles
+## 6. Installation and Setup
 
-| Member | Student ID | Role |
-| --- | --- | --- |
-| Kani Mariyam | 240116006 | Confirmed: design translation, HTML, external CSS, responsive layouts |
-| Kaimalova Yasmin | 240116073 | JavaScript, Search and Filter |
-| Tolbasy Miras | 240116014 | API Integration, Error Handling, Testing, GitHub |
+### Requirements
 
-Section: **05-P PED 379**. Replace this marker in the file headers before submission.
+- A modern web browser.
+- Internet connection for live API requests.
+- Git for repository management.
+- Node.js for automated tests.
 
-The working JavaScript is supplied for integration and review. It has not been attributed to an unconfirmed teammate. All members must review the full codebase and make their own meaningful changes and commits.
+No npm installation, API key or build process is required.
 
-See docs/CONTRIBUTIONS.md for the contribution record. No GitHub commit history or student contribution has been fabricated.
+### Clone the Repository
 
-## Verification
+```bash
+git clone https://github.com/Mirastayshert/Study-Abroad-Navigator.git
+```
 
-With Node.js installed, run:
+Open the project directory:
+
+```bash
+cd Study-Abroad-Navigator
+```
+
+Open the project in Visual Studio Code:
+
+```bash
+code .
+```
+
+### Run the Application
+
+Open `index.html` in a modern browser.
+
+For consistent local API testing, use a local HTTP server.
+
+Option 1: VS Code Live Server extension.
+
+Option 2: Python HTTP server:
+
+```bash
+python -m http.server 8000
+```
+
+Open:
+
+http://localhost:8000
+
+### Online Version
+
+The deployed application is available at:
+
+https://mirastayshert.github.io/Study-Abroad-Navigator/
+
+## 7. API Integration
+
+### API Information
+
+| Item | Details |
+| --- | --- |
+| API Provider | countries.dev |
+| Base URL | https://countries.dev |
+| Method | GET |
+| Endpoint | /region/{region} |
+| Response Format | JSON |
+| API Key | Not required |
+
+### Supported Regions
+
+- Europe
+- Asia
+- Americas
+- Africa
+- Oceania
+
+### Requested Fields
+
+- name
+- alpha2Code
+- capital
+- region
+- languages
+- currencies
+- population
+
+### API Request Example
 
 ```text
-node --check app.js
+https://countries.dev/region/europe?fields=name,alpha2Code,capital,region,languages,currencies,population
+```
+
+### API Workflow
+
+1. The user completes the profile form.
+2. JavaScript validates the input.
+3. `buildApiUrl()` creates the request URL.
+4. `fetch()` sends an asynchronous HTTPS request.
+5. The application parses the JSON response.
+6. `normalizeCountry()` validates and normalizes country data.
+7. `matchCountries()` filters countries by language.
+8. Country cards are rendered dynamically.
+9. Users can sort results using `sortCountries()`.
+
+### Error Handling
+
+The application handles:
+
+- Failed network requests.
+- API errors.
+- Empty results.
+- Missing optional fields.
+- Invalid response data.
+- Request timeouts.
+- Outdated API responses.
+
+A 12-second timeout and request cancellation are used to manage API requests.
+
+## 8. Client-Side Form Validation
+
+The application uses custom JavaScript validation.
+
+The default form submission is prevented using:
+
+```javascript
+event.preventDefault();
+```
+
+Validation is performed before API requests are made.
+
+| Field | Validation Rule |
+| --- | --- |
+| Full Name | At least 2 letters and a maximum of 80 characters |
+| Email | Valid email format, maximum 254 characters |
+| Country Language | Must be a supported option |
+| Region | Must be one of the supported regions |
+| Monthly Budget | Whole number between 100 and 20,000 USD |
+
+Names can contain international letters, spaces, dots, apostrophes and hyphens.
+
+Invalid input produces clear error messages.
+
+Valid input produces a success message and starts the country search.
+
+The `validateProfile()` function contains the main testable validation logic.
+
+## 9. Testing
+
+### Automated Testing
+
+The application uses the Node.js built-in test runner.
+
+Test file:
+
+```text
+tests/app.test.cjs
+```
+
+Run the tests:
+
+```bash
 node --test tests/app.test.cjs
 ```
 
-The application itself does not require Node. These commands run syntax checks and the 11 included tests. Browser testing covers live search, custom validation, sorting, country details, empty results, intentional request failures and responsive layouts. See docs/QA.md for details.
+### Test Coverage
 
-## Design reference and submission
+| No. | Test Description | Result |
+| --- | --- | --- |
+| 1 | Valid profile and international names | Passed |
+| 2 | Empty profile and required fields | Passed |
+| 3 | Invalid names, digits and markup | Passed |
+| 4 | Invalid email addresses | Passed |
+| 5 | Budget boundaries and invalid amounts | Passed |
+| 6 | Unsupported dropdown values | Passed |
+| 7 | API request privacy and URL validation | Passed |
+| 8 | Missing optional API fields | Passed |
+| 9 | Malformed required API data | Passed |
+| 10 | Language filtering and empty results | Passed |
+| 11 | Sorting without modifying original data | Passed |
 
-The student supplied a Figma design and an HTML export. The reference is kept in design/original-design.html and linked above. The requirements allow an exported design reference, but specifically describe a Canva-to-Code workflow. Confirm with the instructor whether the supplied Figma reference is accepted; if Canva is mandatory, adapt the reference in Canva and add the resulting Canva link before submission. No Canva work or approval is claimed here.
+### Recorded Test Results
 
-Before submitting, add the section, actual shared public GitHub URL, confirmed roles and real per-member commits; confirm the deadline and API/design approval. ZIP the same revision that the group pushes to GitHub. No Moodle submission has been made by the assistant.
+```text
+Tests:     11
+Passed:    11
+Failed:     0
+Cancelled:  0
+Skipped:    0
+```
 
-## Detailed AI-assistance disclosure
+All 11 automated tests passed during the recorded test run.
 
-ChatGPT/Codex materially assisted with this project. It read the uploaded requirements and design export; identified the student's assigned role; planned and refined the layout; wrote the semantic HTML, external CSS, local SVG illustrations, vanilla JavaScript integration, tests and documentation; adapted the live API provider after checking current primary documentation; performed browser and automated verification; and prepared the downloadable archive and live review site. Design refinements and reusable components were also added to the supplied Figma file. Further Figma edits and final visual reinspection were limited by the connected Starter-plan tool quota; temporary capture references may remain alongside the improved layouts. Supplied font binaries and original design export were reused with their existing license/reference information.
+### Manual Testing
 
-The group must review, understand, test and adapt these AI-generated materials before submission. AI-assisted output does not establish that any named student personally implemented a particular section. Group members must record their actual contributions and be able to explain and modify every submitted section. No GitHub Copilot usage, Canva creation, instructor approval, public GitHub contribution history or Moodle submission is claimed.
+The deployed GitHub Pages website has been opened successfully in a browser, and basic functionality was reported to work.
+
+The following items should be checked again before final submission:
+
+- Form submission.
+- Invalid form inputs.
+- Live API requests.
+- Language filtering.
+- Sorting.
+- Country detail dialog.
+- Loading and error states.
+- Mobile layout.
+- Keyboard navigation.
+- Browser console errors.
+
+## 10. Security and Privacy
+
+The project follows basic client-side security and privacy practices.
+
+- No API key is required.
+- Personal profile data is not included in API requests.
+- Only the selected region is sent as a user preference to the API.
+- Input values are validated before use.
+- API responses are checked before rendering.
+- External data is displayed using safe DOM methods.
+- Unsafe HTML injection is avoided.
+- External links use appropriate security attributes.
+- Passwords and access tokens must not be committed.
+
+The application does not require users to create an account.
+
+## 11. Accessibility and Responsive Design
+
+The application includes:
+
+- Semantic HTML5 landmarks.
+- Accessible form labels.
+- Descriptive alternative text.
+- Skip navigation link.
+- Keyboard navigation.
+- Accessible status messages.
+- ARIA attributes.
+- Mobile navigation.
+- Responsive layouts.
+- Reduced-motion support.
+
+Responsive layouts are implemented using Flexbox, CSS Grid and media queries.
+
+Supported responsive breakpoints include:
+
+- 1150px
+- 900px
+- 640px
+- 375px
+
+The visual implementation is based on the supplied Figma design and exported HTML reference.
+
+## 12. Group Members and Individual Roles
+
+| Member | Student ID | Assigned Responsibility |
+| --- | --- | --- |
+| Kani Mariyam | 240116006 | Design translation, HTML, CSS and responsive layouts |
+| Kaimalova Yasmin | 240116073 | JavaScript functionality, validation, filtering and testing |
+| Tolbasy Miras | 240116014 | API integration, GitHub management, deployment and documentation |
+
+The listed responsibilities describe the proposed division of work and must be confirmed by the team.
+
+### Mariyam — Design and Front-End
+
+Responsibilities:
+
+- Visual design reference.
+- Semantic HTML structure.
+- External CSS styling.
+- Responsive layouts.
+- Form and component styling.
+- Review of AI-assisted front-end code.
+
+### Yasmin — JavaScript and Testing
+
+Responsibilities:
+
+- Client-side form validation.
+- JavaScript event handling.
+- Country filtering and sorting.
+- Dynamic DOM rendering.
+- Reviewing and testing JavaScript functionality.
+
+### Miras — API, GitHub and Documentation
+
+Responsibilities:
+
+- Reviewing API integration.
+- API error handling and testing.
+- Managing the public GitHub repository.
+- Configuring GitHub Pages.
+- Updating project headers.
+- Maintaining README.md and AGENTS.md.
+- Preparing the final submission.
+
+### Shared Responsibilities
+
+All team members are responsible for:
+
+- Reviewing the complete codebase.
+- Testing the application.
+- Understanding AI-assisted code.
+- Making meaningful individual contributions.
+- Preparing the group presentation.
+- Participating in the individual oral defense.
+
+### Contribution Evidence
+
+GitHub commit history:
+
+https://github.com/Mirastayshert/Study-Abroad-Navigator/commits/main/
+
+GitHub contributors:
+
+https://github.com/Mirastayshert/Study-Abroad-Navigator/graphs/contributors
+
+Repository setup, deployment and documentation commits by Miras have been verified.
+
+Individual contributions from all three members must be confirmed through the final commit history before submission.
+
+## 13. AI Usage Disclosure Statement
+
+AI tools were used to support project development, debugging, testing, learning and documentation.
+
+### AI Tools
+
+| Tool | Purpose |
+| --- | --- |
+| ChatGPT (OpenAI) | HTML, CSS and JavaScript assistance, code generation, debugging, explanations, automated tests and documentation |
+| Claude (Anthropic) | Code assistance, debugging, test generation and documentation drafts, as reported by the team |
+
+The team must ensure that this list accurately represents the tools actually used.
+
+AI assistant instructions are documented in:
+
+[AGENTS.md](AGENTS.md)
+
+### AI-Assisted Work
+
+AI assistance included:
+
+- Suggesting project structure.
+- Translating design requirements into code.
+- Generating and improving HTML and CSS.
+- Generating and debugging JavaScript.
+- Explaining client-side validation.
+- Supporting API integration.
+- Generating automated test cases.
+- Improving accessibility.
+- Drafting technical documentation.
+- Explaining Git and GitHub workflows.
+
+The initial JavaScript implementation was AI-generated and supplied for student review, testing and further development.
+
+### Student Responsibilities
+
+Students are responsible for:
+
+- Selecting and understanding the project concept.
+- Reviewing generated code.
+- Testing application functionality.
+- Making their own meaningful improvements.
+- Managing their actual GitHub contributions.
+- Understanding the final implementation.
+- Explaining the code during the oral defense.
+
+AI-generated code must not be presented as independently written student work without appropriate disclosure.
+
+Approval of the AI tools used must be confirmed according to the instructor's requirements.
+
+## 14. Requirements Checklist
+
+| Requirement | Status |
+| --- | --- |
+| Semantic HTML5 | Implemented |
+| External CSS3 | Implemented |
+| Vanilla JavaScript | Implemented |
+| Flexbox and CSS Grid | Implemented |
+| Responsive media queries | Implemented |
+| Accessible form labels | Implemented |
+| Client-side form validation | Implemented |
+| event.preventDefault() | Implemented |
+| Custom error messages | Implemented |
+| Successful submission state | Implemented |
+| REST API integration | Implemented |
+| fetch() and async/await | Implemented |
+| JSON parsing and error handling | Implemented |
+| Loading, success, empty and error states | Implemented |
+| Dynamic DOM rendering | Implemented |
+| Automated testing | 11/11 passed |
+| Required source file headers | Updated |
+| Section number | 05-P PED 379 |
+| README.md | Included |
+| AGENTS.md | Included |
+| AI usage disclosure | Included |
+| Public GitHub repository | Published |
+| GitHub Pages website | Published |
+| Figma design reference | Included |
+| Exported HTML design reference | Included |
+| Individual team member commits | Final verification required |
+| Instructor approval of API and topic | Confirmation required |
+| Instructor approval of AI tools | Confirmation required |
+| Acceptance of Figma/export instead of Canva | Confirmation required |
+| Submission deadline | Confirmation required |
+| Five-minute presentation | Preparation required |
+| Final Moodle ZIP | Required before submission |
+
+## 15. Known Limitations
+
+- Country languages do not necessarily represent the language of university courses.
+- The application does not provide university admission information.
+- The monthly budget is a planning preference.
+- The application does not filter countries by tuition fees or living costs.
+- Country information depends on the availability of the external API.
+- Internet access is required for live country results.
+- API information may change over time.
+
+Study Abroad Navigator is intended as a starting point for further independent research.
+
+## 16. GitHub Workflow
+
+The project uses Git and GitHub for version control and collaboration.
+
+### Update the Local Repository
+
+```bash
+git pull origin main
+```
+
+### Check Changes
+
+```bash
+git status
+```
+
+### Stage Modified Files
+
+```bash
+git add index.html styles.css app.js
+```
+
+Stage only the files actually changed.
+
+### Create a Commit
+
+```bash
+git commit -m "Describe the actual changes"
+```
+
+### Push Changes
+
+```bash
+git push
+```
+
+### Check Contribution History
+
+```bash
+git shortlog -sn --all
+```
+
+Every team member must use their own Git identity and make genuine contributions.
+
+Do not commit temporary files, private metadata or credentials.
+
+## 17. Deployment
+
+The application is hosted using GitHub Pages.
+
+Deployment configuration:
+
+| Setting | Value |
+| --- | --- |
+| Source | Deploy from a branch |
+| Branch | main |
+| Folder | / (root) |
+| Hosting | GitHub Pages |
+
+Live website:
+
+https://mirastayshert.github.io/Study-Abroad-Navigator/
+
+Public repository:
+
+https://github.com/Mirastayshert/Study-Abroad-Navigator
+
+The application must be checked after deployment updates.
+
+## 18. Presentation
+
+The planned five-minute presentation involves all three team members.
+
+| Presenter | Topic | Duration |
+| --- | --- | --- |
+| Mariyam | Project concept, design, HTML and CSS | 1 minute 30 seconds |
+| Yasmin | JavaScript, validation, filtering and sorting | 1 minute 30 seconds |
+| Miras | API, testing, GitHub, deployment and conclusion | 2 minutes |
+
+Total duration: 5 minutes.
+
+The presentation should include:
+
+- Project purpose.
+- Target audience.
+- Original design reference.
+- Main technologies.
+- Live application demonstration.
+- Form validation.
+- API integration.
+- Test results.
+- Team contributions.
+- Responsible AI use.
+
+## 19. Final Submission
+
+Before submitting the project:
+
+1. Confirm the instructor's outstanding requirements.
+2. Verify all student names and IDs.
+3. Verify the section number.
+4. Confirm the actual team roles.
+5. Verify individual GitHub contributions.
+6. Run all automated tests.
+7. Test the live application.
+8. Synchronize the final application files.
+9. Push the final changes to GitHub.
+10. Create the ZIP archive from the same final GitHub revision.
+11. Submit the ZIP archive through Moodle.
+12. Prepare for the group presentation and individual oral defense.
+
+---
+
+Study Abroad Navigator
+
+SDU University
+
+PED 379 — Web Programming
+
+Section: 05-P PED 379
+
+Midterm 2 Project
