@@ -10,7 +10,7 @@ Assignment: Midterm 2 Project
 
 (() => {
   // Set this to the deployed Vercel URL for GitHub Pages and Live Server.
-  const BACKEND_URL = 'https://YOUR-PROJECT.vercel.app/api/chat';
+  const BACKEND_URL = 'https://study-abroad-navigator-blush.vercel.app/api/chat';
   const endpoint = window.location.hostname.endsWith('.vercel.app')
     ? '/api/chat' : BACKEND_URL;
 
