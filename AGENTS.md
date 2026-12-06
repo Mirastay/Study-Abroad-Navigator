@@ -1,4 +1,3 @@
-
 <!--
 Student Names: Kani Mariyam; Kaimalova Yasmin; Tolbasy Miras
 Student IDs: 240116006; 240116073; 240116014
@@ -59,7 +58,7 @@ Students are responsible for reviewing, understanding, testing and submitting th
 
 1. Use semantic HTML5.
 2. Use external CSS3 in `styles.css`.
-3. Use vanilla ES6+ JavaScript in `app.js`.
+3. Use vanilla ES6+ JavaScript in `app.js` and `ai-chatbot.js`.
 4. Do not use React, Bootstrap, Tailwind, jQuery or other external frameworks.
 5. Do not use inline JavaScript event handlers.
 6. Use `addEventListener()` for event handling.
@@ -144,9 +143,25 @@ API requirements:
 
 Only the selected region is sent to the API. Personal profile information must not be included in API requests.
 
+## 5b. AI Chat Rules
+
+The application contains an AI Study Abroad Advisor chat in `ai-chatbot.js`.
+
+- Use `fetch()`, `async/await` and `try/catch` for every request.
+- Load the key and model from `window.ENV` (`env.js`) only when the page runs locally.
+- Show answers with `textContent`, never with `innerHTML`.
+- Show a clear message for a missing key, a rejected key (400, 401, 403), rate limits (429), server errors and network errors.
+- The system prompt must keep the assistant on topic: countries, universities, programs, tuition, scholarships, living costs and student visas.
+- The assistant must remind students to verify deadlines and rules on official websites.
+- Keep the Gemini model name configurable through `AI_MODEL` because Google retires old models.
+
 ## 6. Security and Privacy Rules
 
 - Never commit passwords, API keys or access tokens.
+- The Gemini API key belongs only in `env.js`, which is ignored by Git. Use `env.example.js` (placeholder only) as the template.
+- Never paste a real key into `README.md`, `AGENTS.md`, source files, commits or chat messages that will be shared.
+- Do not add a key to any file that is deployed to GitHub Pages or included in the Moodle ZIP.
+- The AI chat may send only the student's question and the region, language and budget as context. Never send the name or email.
 - Do not expose personal profile information.
 - Do not send names, email addresses or budgets to the API.
 - Validate user input before processing it.
@@ -156,7 +171,7 @@ Only the selected region is sent to the API. Personal profile information must n
 - Do not introduce third-party trackers without team approval.
 - Do not upload private development metadata or temporary files.
 
-The current countries.dev API does not require an API key.
+The current countries.dev API does not require an API key. The Gemini API used by the AI chat does require one (see above).
 
 ## 7. Code Style and Source File Headers
 
@@ -275,7 +290,8 @@ Every team member must be able to explain and modify the submitted code during t
 | AI Tool | Purpose |
 | --- | --- |
 | ChatGPT (OpenAI) | Code generation, HTML/CSS and JavaScript assistance, debugging, test generation and documentation |
-| Claude (Anthropic) | Code assistance, debugging, testing and documentation drafts, as reported by the team |
+| Claude (Anthropic) | Debugging and redesigning the AI chat, keeping the API key private, and updating README.md and AGENTS.md |
+| Google Gemini API | Product feature: the in-app AI Study Abroad Advisor chat |
 
 The team must verify that all listed tools reflect actual usage.
 
@@ -286,6 +302,9 @@ AI tool approval must be confirmed according to the course requirements.
 - `index.html` — Semantic HTML structure.
 - `styles.css` — External styling and responsive design.
 - `app.js` — JavaScript validation, API and application logic.
+- `ai-chatbot.js` — AI chat widget and Gemini API integration.
+- `env.example.js` — Template for the private `env.js` (placeholder key only).
+- `env.js` — Private API key file, local only, ignored by Git.
 - `README.md` — Project documentation.
 - `AGENTS.md` — AI assistant instructions.
 - `assets/` — Local images, illustrations and fonts.

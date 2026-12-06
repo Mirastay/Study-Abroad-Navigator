@@ -1,4 +1,3 @@
-
 <!--
 Student Names: Kani Mariyam; Kaimalova Yasmin; Tolbasy Miras
 Student IDs: 240116006; 240116073; 240116014
@@ -115,6 +114,16 @@ Country information is retrieved dynamically using:
 - `try/catch`
 - `AbortController`
 
+### AI Study Abroad Advisor (Chat)
+
+A floating chat widget lets students ask questions about universities, tuition, scholarships and student visas.
+
+- Implemented in `ai-chatbot.js` with `fetch()`, `async/await` and `try/catch`.
+- Uses the Google Gemini API (model configurable in `env.js`).
+- Shows a typing indicator while waiting and clear messages for missing keys, rejected keys, rate limits and network errors.
+- Suggested-question buttons and an "Ask AI" button in the country dialog start a conversation quickly.
+- The API key is stored in `env.js`, which is excluded from GitHub. On the public website the chat is disabled and explains why.
+
 ### Dynamic Country Results
 
 Country cards are generated dynamically using DOM manipulation and HTML templates.
@@ -168,7 +177,8 @@ The interface adapts to desktop, tablet and mobile screen sizes.
 | Flexbox | Flexible component layouts |
 | CSS Grid | Responsive grid layouts |
 | JavaScript ES6+ | Application functionality |
-| REST API | Live country information |
+| REST API (countries.dev) | Live country information |
+| REST API (Google Gemini) | AI Study Abroad Advisor chat |
 | JSON | API response format |
 | Figma | Original visual design reference |
 | Node.js | Automated testing |
@@ -185,6 +195,8 @@ Study-Abroad-Navigator/
 ├── index.html
 ├── styles.css
 ├── app.js
+├── ai-chatbot.js
+├── env.example.js
 ├── README.md
 ├── AGENTS.md
 ├── .gitignore
@@ -207,6 +219,9 @@ Study-Abroad-Navigator/
 | index.html | Main HTML structure |
 | styles.css | External CSS stylesheet |
 | app.js | Validation, API integration and JavaScript logic |
+| ai-chatbot.js | AI chat widget and Gemini API integration |
+| env.example.js | Template for the private `env.js` file (no real key) |
+| env.js | Private API key file (local only, ignored by Git, never committed) |
 | README.md | Project documentation |
 | AGENTS.md | Instructions for AI assistants |
 | assets/ | Local illustrations, images and fonts |
@@ -227,7 +242,7 @@ The root application files are the primary implementation. Keep the hosted copy 
 - Git for repository management.
 - Node.js for automated tests.
 
-No npm installation, API key or build process is required.
+No npm installation or build process is required. The country search needs no API key. Only the optional AI chat needs a free Gemini API key (see below).
 
 ### Clone the Repository
 
@@ -265,6 +280,15 @@ Open:
 
 http://localhost:8000
 
+### Enable the AI Chat (optional, local only)
+
+1. Create a free key in Google AI Studio: https://aistudio.google.com/apikey
+2. Copy `env.example.js` and name the copy `env.js`.
+3. Paste your key into `AI_API_KEY` in `env.js`.
+4. Reload the page and open "Ask AI Advisor".
+
+`env.js` is listed in `.gitignore`. Never commit it and never share your key.
+
 ### Online Version
 
 The deployed application is available at:
@@ -283,6 +307,17 @@ https://mirastayshert.github.io/Study-Abroad-Navigator/
 | Endpoint | /region/{region} |
 | Response Format | JSON |
 | API Key | Not required |
+
+### Second API: AI Chat (Google Gemini)
+
+| Item | Details |
+| --- | --- |
+| API Provider | Google Gemini API (Google AI Studio) |
+| Endpoint | https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent |
+| Method | POST (JSON body) |
+| Default model | gemini-3.5-flash-lite (configurable with `AI_MODEL` in `env.js`) |
+| API Key | Required, stored in `env.js` (not in GitHub) |
+| Data sent | The student's chat question and the selected region, language and budget from the form (as context only). Name and email are never sent. |
 
 ### Supported Regions
 
@@ -429,7 +464,11 @@ The following items should be checked again before final submission:
 
 The project follows basic client-side security and privacy practices.
 
-- No API key is required.
+- The countries.dev API does not require a key.
+- The Gemini API key for the AI chat is stored only in `env.js`, which is excluded by `.gitignore` and is not committed to GitHub.
+- `env.example.js` contains a placeholder instead of a real key.
+- Keys used in front-end JavaScript can be read by anyone who opens the page, so the chat is disabled on the public website and works only when the project is run locally.
+- The Moodle ZIP must not contain `env.js` with a real key.
 - Personal profile data is not included in API requests.
 - Only the selected region is sent as a user preference to the API.
 - Input values are validated before use.
@@ -544,7 +583,8 @@ AI tools were used to support project development, debugging, testing, learning 
 | Tool | Purpose |
 | --- | --- |
 | ChatGPT (OpenAI) | HTML, CSS and JavaScript assistance, code generation, debugging, explanations, automated tests and documentation |
-| Claude (Anthropic) | Code assistance, debugging, test generation and documentation drafts, as reported by the team |
+| Claude (Anthropic) | Debugging the AI chat (wrong script file name, a CSS block nested inside a media query, outdated Gemini model name), redesigning the chat widget, improving chat error messages, moving the API key out of the public site, and updating README.md and AGENTS.md |
+| Google Gemini API | Runs inside the application as the AI Study Abroad Advisor chat (this is a product feature, not a development tool) |
 
 The team must ensure that this list accurately represents the tools actually used.
 
@@ -566,6 +606,8 @@ AI assistance included:
 - Improving accessibility.
 - Drafting technical documentation.
 - Explaining Git and GitHub workflows.
+
+[TEAM: add here who wrote the first version of the chat code and which tool or tutorial you used.]
 
 The initial JavaScript implementation was AI-generated and supplied for student review, testing and further development.
 
@@ -610,6 +652,8 @@ Approval of the AI tools used must be confirmed according to the instructor's re
 | README.md | Included |
 | AGENTS.md | Included |
 | AI usage disclosure | Included |
+| AI chat (Gemini API) | Implemented (local only, key not committed) |
+| API key kept out of GitHub | Implemented (`env.js` ignored, `env.example.js` provided) |
 | Public GitHub repository | Published |
 | GitHub Pages website | Published |
 | Figma design reference | Included |
@@ -617,7 +661,7 @@ Approval of the AI tools used must be confirmed according to the instructor's re
 | Individual team member commits | Final verification required |
 | Instructor approval of API and topic | Confirmation required |
 | Instructor approval of AI tools | Confirmation required |
-| Acceptance of Figma/export instead of Canva | Confirmation required |
+| Acceptance of Figma/export instead of Canva | Confirmed by the instructor |
 | Submission deadline | Confirmation required |
 | Five-minute presentation | Preparation required |
 | Final Moodle ZIP | Required before submission |
@@ -630,6 +674,8 @@ Approval of the AI tools used must be confirmed according to the instructor's re
 - The application does not filter countries by tuition fees or living costs.
 - Country information depends on the availability of the external API.
 - Internet access is required for live country results.
+- The AI chat needs a personal Gemini API key and works only locally; it is disabled on the public GitHub Pages site to keep the key private.
+- AI answers can be inaccurate. Students must verify deadlines, fees and visa rules on official university and government websites.
 - API information may change over time.
 
 Study Abroad Navigator is intended as a starting point for further independent research.
